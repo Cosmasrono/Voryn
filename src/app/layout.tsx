@@ -21,7 +21,10 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://voryncapital.co.ke"),
+  metadataBase: new URL("https://www.voryncapital.com"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: `${site.name} - ${site.tagline}`,
     template: `%s | ${site.shortName}`,
@@ -45,6 +48,11 @@ export const metadata: Metadata = {
     description: site.description,
     type: "website",
     locale: "en_KE",
+    url: "https://www.voryncapital.com",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
