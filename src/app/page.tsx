@@ -143,6 +143,12 @@ export default function Home() {
             {/* Left - headline + CTAs */}
             <div>
               <Reveal delay={0.03}>
+                <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-gold-300">
+                  Voryn Capital
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.05}>
                 <span className="eyebrow !text-gold-400">
                   <span className="h-px w-6 bg-current" />
                   Your Trusted Growth Partner
