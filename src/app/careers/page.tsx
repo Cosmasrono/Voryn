@@ -14,13 +14,18 @@ import {
   MapPin,
   Clock,
   Briefcase,
+  CalendarClock,
+  FileText,
 } from "lucide-react";
 import { site, emails } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import { roles, formatDeadline, deadlineEnd } from "@/lib/careers";
+import { DaysLeftBadge } from "@/components/DeadlineCountdown";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/careers" },
   title: "Careers",
   description:
     "Join the Voryn Capital team. Build a career that makes a real difference in Kenya's everyday enterprise economy.",
@@ -70,33 +75,6 @@ const perks = [
   { icon: Sparkles, label: "Opportunity to create real community impact" },
 ];
 
-const openRoles = [
-  {
-    title: "Relationship Officer",
-    location: "Nairobi & Environs",
-    type: "Full-time",
-    dept: "Credit & Lending",
-    summary:
-      "Work directly with small business clients in the field — conducting assessments, disbursing loans, and providing hands-on business coaching.",
-  },
-  {
-    title: "Credit Analyst",
-    location: "Nairobi (Upper Hill)",
-    type: "Full-time",
-    dept: "Credit & Risk",
-    summary:
-      "Evaluate loan applications, assess business cash flow, and support the underwriting team in making sound, responsible credit decisions.",
-  },
-  {
-    title: "Operations & Admin Assistant",
-    location: "Nairobi (Upper Hill)",
-    type: "Full-time",
-    dept: "Operations",
-    summary:
-      "Support day-to-day office operations, record keeping, reporting, and coordination between field and head-office teams.",
-  },
-];
-
 export default function CareersPage() {
   return (
     <>
@@ -106,6 +84,7 @@ export default function CareersPage() {
         subtitle="We're looking for driven, empathetic people who want to do meaningful work — helping real businesses access capital, grow, and build lasting wealth."
         crumbs={[{ label: "Home", href: "/" }, { label: "Careers" }]}
       />
+
 
       {/* ── Why Work For Us ── */}
       <section className="py-20 sm:py-24 bg-white">
@@ -189,28 +168,43 @@ export default function CareersPage() {
             subtitle="We're growing. If you see a role that fits, apply directly or send us a general application."
           />
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {openRoles.map((role, i) => (
-              <Reveal key={role.title} delay={i * 0.07}>
+            {roles.map((role, i) => (
+              <Reveal key={role.slug} delay={i * 0.07}>
                 <div className="group flex h-full flex-col rounded-2xl border border-silver-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-700">
                       <Briefcase className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full bg-gold-500/10 px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-gold-700 border border-gold-500/20">
-                      {role.type}
+                    <span className="inline-flex items-center gap-1 rounded-full bg-gold-500/10 px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-gold-600 border border-gold-500/20">
+                      <CalendarClock className="h-3 w-3" /> Closes {formatDeadline(role.deadline)}
                     </span>
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-bold text-navy-800">{role.title}</h3>
+                  <div className="mt-4 min-h-[1.25rem]">
+                    <DaysLeftBadge closesAt={deadlineEnd(role.deadline)} />
+                  </div>
+                  <h3 className="mt-2 font-display text-xl font-bold text-navy-800">
+                    <Link href={`/careers/${role.slug}`} className="hover:text-gold-600 transition-colors">
+                      {role.title}
+                    </Link>
+                  </h3>
                   <p className="mt-1 text-xs font-semibold text-silver-400 uppercase tracking-wide">
-                    {role.dept} · {role.location}
+                    {[role.dept, role.type, role.location].filter(Boolean).join(" · ")}
                   </p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-silver-600">{role.summary}</p>
-                  <Link
-                    href={`mailto:${emails.hr}?subject=Application: ${encodeURIComponent(role.title)}`}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-gold-600 transition-colors"
-                  >
-                    Apply for this role <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <Link
+                      href={`/careers/${role.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-gold-600 transition-colors"
+                    >
+                      View role &amp; apply <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <Link
+                      href={`/careers/${role.slug}#advert`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-silver-500 hover:text-navy-700 transition-colors"
+                    >
+                      <FileText className="h-4 w-4" /> View job advert
+                    </Link>
+                  </div>
                 </div>
               </Reveal>
             ))}

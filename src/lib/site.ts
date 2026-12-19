@@ -8,7 +8,7 @@ export const site = {
   group: "Voryn Group Holdings Limited",
   phone: "+254 722 473 078",
   phoneHref: "+254722473078",
-  email: "info@voryncapital.co.ke",
+  email: "info@voryncapital.com",
   address: "Taj Tower, Upper Hill, Nairobi",
   hours: "Mon – Sat, 8:00 AM – 5:00 PM",
   mpesa: "M-Pesa",
@@ -40,11 +40,14 @@ export const stats = [
   { value: 100, prefix: "", suffix: "%", label: "Disbursed & repaid via M-Pesa" },
 ];
 
-/** Corporate department email addresses */
+/**
+ * Email addresses by purpose. All mail goes to the one inbox for now; give a
+ * department its own address here once that mailbox exists.
+ */
 export const emails = {
-  info: "info@voryncapital.co.ke",
-  loans: "loans@voryncapital.co.ke",
-  hr: "hr@voryncapital.co.ke",
-  compliance: "compliance@voryncapital.co.ke",
-  admin: "admin@voryncapital.co.ke",
+  info: site.email,
+  loans: site.email,
+  hr: site.email,
+  compliance: site.email,
+  admin: site.email,
 };

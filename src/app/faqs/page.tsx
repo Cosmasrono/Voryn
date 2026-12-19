@@ -3,6 +3,7 @@ import PageHero from "@/components/PageHero";
 import FaqsClient from "./FaqsClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faqs" },
   title: "FAQs",
   description:
     "Frequently asked questions about Voryn Capital loans — eligibility, repayment, M-Pesa, the graduation pathway, Chama group loans, and more.",

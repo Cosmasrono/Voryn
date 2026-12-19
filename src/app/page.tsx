@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -25,6 +26,10 @@ import Counter from "@/components/Counter";
 import SectionHeading from "@/components/SectionHeading";
 import InteractiveProductsSection from "@/components/InteractiveProductsSection";
 import GraduationPathway from "@/components/GraduationPathway";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const steps = [
   {

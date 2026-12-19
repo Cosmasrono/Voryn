@@ -11,6 +11,7 @@ import InteractiveProductsSection from "@/components/InteractiveProductsSection"
 import GraduationPathway from "@/components/GraduationPathway";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/products" },
   title: "Loan Products & Graduation Pathway",
   description:
     "Explore Voryn Capital's six loan products - from Voryn Biashara starter working capital to Voryn Chama, Agri-Boost, Growth, and Voryn Asset Loan for productive equipment, machinery, tools, and motorcycles.",

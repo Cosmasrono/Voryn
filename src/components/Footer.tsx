@@ -157,24 +157,6 @@ export default function Footer() {
                 {emails.info}
               </a>
             </li>
-            <li className="flex gap-2.5">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />
-              <a
-                href={`mailto:${emails.loans}`}
-                className="break-all text-silver-400 hover:text-gold-400"
-              >
-                {emails.loans}
-              </a>
-            </li>
-            <li className="flex gap-2.5">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />
-              <a
-                href={`mailto:${emails.hr}`}
-                className="break-all text-silver-400 hover:text-gold-400"
-              >
-                {emails.hr}
-              </a>
-            </li>
             <li className="pt-1 text-xs text-silver-500">{site.hours}</li>
           </ul>
         </div>

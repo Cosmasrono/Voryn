@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Us",
   description:
     "Voryn Capital Limited delivers responsible finance for micro and small enterprises - backed by Voryn Group Holdings Limited.",

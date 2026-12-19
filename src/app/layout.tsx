@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
 import CookieConsent from "@/components/CookieConsent";
+import StructuredData from "@/components/StructuredData";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -22,9 +23,10 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.voryncapital.com"),
-  alternates: {
-    canonical: "/",
-  },
+  // NOTE: do NOT set `alternates.canonical` here. Metadata in the root layout is
+  // inherited by every page, so a canonical of "/" would tell search engines that
+  // /about, /products, etc. are all duplicates of the homepage and stop them being
+  // indexed. Each page declares its own canonical instead.
   title: {
     default: `${site.name} - ${site.tagline}`,
     template: `%s | ${site.shortName}`,
@@ -49,10 +51,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_KE",
     url: "https://www.voryncapital.com",
+    siteName: site.shortName,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} - ${site.tagline}`,
+    description: site.description,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -63,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-ink">
+        <StructuredData />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

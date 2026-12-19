@@ -126,7 +126,7 @@ const faqCategories = [
       },
       {
         q: "How do I contact Voryn Capital?",
-        a: "You can call or WhatsApp us at +254 722 473 078, email info@voryncapital.co.ke, or visit our Contact page to fill out an application form.",
+        a: "You can call or WhatsApp us at +254 722 473 078, email info@voryncapital.com, or visit our Contact page to fill out an application form.",
       },
       {
         q: "Is my personal information safe with Voryn Capital?",

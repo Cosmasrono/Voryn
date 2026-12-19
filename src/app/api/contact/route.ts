@@ -47,7 +47,7 @@ export async function POST(req: Request) {
   const html = `
     <div style="font-family:system-ui,Arial,sans-serif;max-width:560px">
       <h2 style="color:#1b2a5b;margin:0 0 4px">New loan enquiry - Voryn Capital website</h2>
-      <p style="color:#6b7280;margin:0 0 16px">Submitted via voryncapital.co.ke</p>
+      <p style="color:#6b7280;margin:0 0 16px">Submitted via voryncapital.com</p>
       <table style="width:100%;border-collapse:collapse">
         ${rows
           .map(

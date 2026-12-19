@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/news" },
   title: "News & Updates",
   description:
     "Latest news, company updates, and industry insights from Voryn Capital Limited.",

@@ -3,6 +3,7 @@ import PageHero from "@/components/PageHero";
 import credits from "@/lib/image-credits.json";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/credits" },
   title: "Image Credits",
   description: "Photo attributions for imagery used on the Voryn Capital website.",
 };

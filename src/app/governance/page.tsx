@@ -16,6 +16,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/governance" },
   title: "Governance",
   description:
     "Voryn Capital's governance framework — board structure, policies, compliance commitments, and accountability as part of Voryn Group Holdings Limited.",
@@ -225,10 +226,10 @@ export default function GovernancePage() {
                 <p className="mt-4 text-xs text-silver-500">
                   For governance enquiries, contact us at{" "}
                   <a
-                    href="mailto:compliance@voryncapital.co.ke"
+                    href="mailto:info@voryncapital.com?subject=Governance%20enquiry"
                     className="text-gold-400 hover:text-gold-300 underline underline-offset-2"
                   >
-                    compliance@voryncapital.co.ke
+                    info@voryncapital.com
                   </a>
                 </p>
               </div>

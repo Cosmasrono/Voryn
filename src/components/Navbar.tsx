@@ -3,9 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import Logo from "./Logo";
-import { site } from "@/lib/site";
+import { NavHiringStrip } from "./DeadlineCountdown";
+import { roles, deadlineEnd } from "@/lib/careers";
+
+// Earliest closing date among the open roles, for the hiring countdown strip
+const soonestDeadline = roles.map((r) => r.deadline).sort()[0];
 
 // ── Primary nav (inline on desktop) ─────────────────────────────────────────
 // Items marked `wide` only fit inline on xl+ screens; below that they move
@@ -114,6 +118,10 @@ export default function Navbar() {
         }`}
       />
 
+      {soonestDeadline && (
+        <NavHiringStrip closesAt={deadlineEnd(soonestDeadline)} roleCount={roles.length} />
+      )}
+
       {/* Fluid-width bar: grows with the screen up to 1600px */}
       <div className="mx-auto flex h-[4.5rem] w-full max-w-[100rem] items-center gap-4 px-5 sm:px-6 lg:h-20 lg:gap-6 lg:px-8 2xl:px-12">
         <Logo size="lg" className="shrink-0" />
@@ -185,17 +193,6 @@ export default function Navbar() {
 
         {/* Desktop actions */}
         <div className="ml-auto hidden shrink-0 items-center gap-3 lg:flex xl:gap-4">
-          <a
-            href={`tel:${site.phoneHref}`}
-            aria-label={`Call ${site.phone}`}
-            title={site.phone}
-            className="group flex items-center gap-2.5 whitespace-nowrap text-[15px] font-semibold text-navy-800 transition-colors hover:text-gold-600"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-500/10 ring-1 ring-gold-500/30 transition-all group-hover:scale-105 group-hover:bg-gold-500/20">
-              <Phone className="h-4 w-4 text-gold-600" />
-            </span>
-            <span className="hidden 2xl:inline">{site.phone}</span>
-          </a>
           <Link
             href="/contact"
             className="btn-gold whitespace-nowrap rounded-full bg-navy-700 px-[clamp(1.25rem,0.6rem+0.6vw,1.75rem)] py-2.5 text-[clamp(0.875rem,0.6rem+0.3vw,1rem)] font-bold text-white shadow-md transition-all duration-200 hover:bg-navy-800 hover:shadow-lg"
@@ -218,7 +215,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       <div
         className={`overflow-y-auto transition-all duration-300 ease-in-out lg:hidden ${
-          open ? "max-h-[calc(100dvh-4.5rem)] border-t border-silver-200 bg-white" : "max-h-0"
+          open ? "max-h-[calc(100dvh-6.75rem)] border-t border-silver-200 bg-white" : "max-h-0"
         }`}
       >
         <nav className="mx-auto flex w-full max-w-2xl flex-col gap-1 px-5 py-4 sm:px-6">
@@ -245,12 +242,6 @@ export default function Navbar() {
           >
             Apply Now
           </Link>
-          <a
-            href={`tel:${site.phoneHref}`}
-            className="flex items-center justify-center gap-2.5 px-4 py-3.5 text-[15px] font-semibold text-navy-800"
-          >
-            <Phone className="h-4 w-4 text-gold-500" /> {site.phone}
-          </a>
         </nav>
       </div>
     </header>

@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact & Apply",
   description:
     "Apply for a Voryn Capital loan or talk to a relationship officer. Call, email or request a call back and get matched with the right product.",
@@ -79,10 +80,10 @@ export default function ContactPage() {
                 </div>
                 <div className="space-y-3">
                   {deptEmails.map((d) => (
-                    <div key={d.email} className="rounded-xl border border-silver-200 bg-white p-4">
+                    <div key={d.label} className="rounded-xl border border-silver-200 bg-white p-4">
                       <p className="text-xs font-bold uppercase tracking-wide text-silver-400">{d.label}</p>
                       <a
-                        href={`mailto:${d.email}`}
+                        href={`mailto:${d.email}?subject=${encodeURIComponent(d.label)}`}
                         className="mt-0.5 block font-semibold text-navy-700 hover:text-gold-600 transition-colors text-sm"
                       >
                         {d.email}

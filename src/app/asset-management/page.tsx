@@ -17,6 +17,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/asset-management" },
   title: "Asset Management",
   description:
     "Professional asset-management solutions from Voryn Capital - portfolio management, working-capital investment, asset finance and growth advisory for high-performing enterprises.",

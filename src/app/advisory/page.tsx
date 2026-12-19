@@ -16,6 +16,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/advisory" },
   title: "Business Advisory",
   description:
     "Every Voryn loan is paired with practical business advisory - cash-flow training, pricing and profit guidance, inventory management and one-on-one coaching.",

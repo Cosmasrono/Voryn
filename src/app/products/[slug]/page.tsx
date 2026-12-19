@@ -37,8 +37,15 @@ export async function generateMetadata({
   const product = productBySlug(slug);
   if (!product) return { title: "Product not found" };
   return {
+    alternates: { canonical: `/products/${product.slug}` },
     title: `${product.name} - ${product.short}`,
     description: product.summary,
+    openGraph: {
+      type: "article",
+      title: `${product.name} - ${product.short}`,
+      description: product.summary,
+      url: `/products/${product.slug}`,
+    },
   };
 }
 
