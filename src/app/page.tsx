@@ -35,7 +35,7 @@ const steps = [
   {
     icon: Smartphone,
     title: "1. Apply in minutes",
-    body: "Reach out via phone, WhatsApp or your local relationship officer. Simple requirements, no mountain of paperwork.",
+    body: "Reach out via our Contact page or your local relationship officer. Simple requirements, no mountain of paperwork.",
   },
   {
     icon: BadgeCheck,

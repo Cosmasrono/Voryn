@@ -10,7 +10,6 @@ import {
   Zap,
   Target,
   ListChecks,
-  Phone,
   Sparkles,
   TrendingUp,
   Info,

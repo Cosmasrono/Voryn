@@ -65,7 +65,7 @@ export async function POST(req: Request) {
   const to = process.env.CONTACT_TO_EMAIL || site.email;
   const from = process.env.CONTACT_FROM_EMAIL || "Voryn Website <onboarding@resend.dev>";
 
-  // No provider configured yet → accept the lead so the client can fall back to WhatsApp.
+  // No provider configured yet → accept the lead for follow-up.
   if (!apiKey) {
     return NextResponse.json({ ok: true, delivered: false });
   }

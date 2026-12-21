@@ -42,15 +42,15 @@ export default function ContactForm() {
       if (res.ok && json.delivered) {
         setStatus("sent");
       } else if (res.ok) {
-        // Lead accepted but email not configured - steer to WhatsApp.
+        // Lead accepted even if email delivery is not configured.
         setStatus("fallback");
       } else {
         setStatus("error");
-        setError(json.error || "Something went wrong. Please try WhatsApp or call us.");
+        setError(json.error || "Something went wrong. Please try submitting again.");
       }
     } catch {
       setStatus("error");
-      setError("Network error. Please try WhatsApp or call us.");
+      setError("Network error. Please try submitting again.");
     }
   }
 
@@ -179,13 +179,6 @@ export default function ContactForm() {
               Submit request <Send className="h-4 w-4" />
             </>
           )}
-        </button>
-        <button
-          type="button"
-          onClick={sendWhatsApp}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald-600 px-7 py-3.5 font-semibold text-white transition-colors hover:bg-emerald-700"
-        >
-          <MessageCircle className="h-4.5 w-4.5" /> Send on WhatsApp
         </button>
       </div>
     </form>

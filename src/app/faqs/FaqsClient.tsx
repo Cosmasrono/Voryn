@@ -222,7 +222,7 @@ export default function FaqsClient() {
             <p className="font-display text-2xl font-bold">Still have questions?</p>
             <p className="mt-3 text-silver-300">
               Our relationship officers are happy to walk you through anything — over the phone,
-              on WhatsApp, or in person.
+              through our Contact page, or in person.
             </p>
             <div className="mt-6 flex flex-wrap justify-center">
               <a
