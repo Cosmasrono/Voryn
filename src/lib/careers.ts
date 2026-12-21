@@ -79,7 +79,7 @@ export const roles: Role[] = [
       "At least 3 years' experience in microfinance or branch operations.",
       "Leadership, integrity and accountability, with the ability to coach and supervise staff.",
       "Skills in credit risk assessment, debt recovery, financial management and reporting.",
-      "Proficiency in Microsoft Office and AMBS.",
+      "Proficiency in Microsoft Office.",
     ],
     success: [
       "Grow the loan portfolio and meet branch revenue and profitability targets.",
