@@ -39,18 +39,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export function NavHiringStrip({
   closesAt,
-  roleCount,
 }: {
   /** ISO timestamp with offset, from deadlineEnd() */
   closesAt: string;
-  roleCount: number;
 }) {
   const { ready, left } = useCountdown(closesAt);
   if (ready && left === null) return null;
-
-  const clock = left
-    ? `${left.days}d ${pad(left.hours)}h ${pad(left.minutes)}m ${pad(left.seconds)}s`
-    : "--d --h --m --s";
 
   return (
     <div role="timer" aria-live="off" className="relative bg-navy-900 text-white">
@@ -61,13 +55,10 @@ export function NavHiringStrip({
         <Hourglass className="h-3.5 w-3.5 shrink-0 animate-pulse text-gold-400" />
         <span className="font-semibold">
           <span className="hidden sm:inline">
-            We&rsquo;re hiring &middot; {roleCount} open role{roleCount === 1 ? "" : "s"} &middot;{" "}
+            We&rsquo;re hiring &middot;{" "}
           </span>
           <span className="sm:hidden">Hiring &middot; </span>
-          <span className="text-silver-300">applications close in</span>
-        </span>
-        <span className="rounded-md bg-gold-500 px-2 py-0.5 font-display font-bold tabular-nums text-navy-900">
-          {clock}
+          <span className="text-silver-300">applications are open</span>
         </span>
         <span className="hidden items-center gap-1 font-semibold text-gold-400 group-hover:underline md:inline-flex">
           View jobs <ArrowRight className="h-3.5 w-3.5" />

@@ -28,7 +28,6 @@ export default function StructuredData() {
         name: site.group,
       },
       email: site.email,
-      telephone: site.phone,
       address: {
         "@type": "PostalAddress",
         streetAddress: "Taj Tower, Upper Hill",

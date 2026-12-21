@@ -6,8 +6,6 @@ export const site = {
   description:
     "Voryn Capital delivers fast, responsible working-capital, Chama group finance, and productive asset loans for traders, artisans, farmers, and small businesses - paired with hands-on business advisory.",
   group: "Voryn Group Holdings Limited",
-  phone: "+254 722 473 078",
-  phoneHref: "+254722473078",
   email: "info@voryncapital.com",
   address: "Taj Tower, Upper Hill, Nairobi",
   hours: "Mon – Sat, 8:00 AM – 5:00 PM",

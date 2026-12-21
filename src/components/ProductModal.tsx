@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Calculator,
   CheckCircle2,
-  Phone,
   Sparkles,
   ShieldCheck,
   TrendingUp,
@@ -541,12 +540,8 @@ export default function ProductModal({
         {/* Modal Action Footer */}
         <div className="border-t border-silver-200 bg-silver-50/80 px-6 py-4 sm:flex sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-silver-600 mb-3 sm:mb-0">
-            <Phone className="h-4 w-4 text-gold-600 shrink-0" />
             <span>
-              Questions? Call or WhatsApp our relationship officers directly on{" "}
-              <a href={`tel:${site.phoneHref}`} className="font-bold text-navy-800 hover:text-gold-600">
-                {site.phone}
-              </a>
+              Questions? Send a request through our Contact page.
             </span>
           </div>
 

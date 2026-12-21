@@ -30,9 +30,9 @@ function predictLoanForAmount(amount: number): string {
   const matching = products.filter((p) => amount >= p.min && amount <= p.max);
   if (matching.length === 0) {
     if (amount < 5000) {
-      return `Our smallest seasonal loan starts at **KES 5,000** for **Voryn Agri-Boost** or **Voryn Mama Biashara**.\n\nFor new business clients, our direct entry product is **Voryn Biashara** (KES 10,000 – 20,000). Repaying on time builds your trust score and unlocks all other products!\n\nWould you like to start an application for KES 10,000 with an officer on **${site.phone}**?`;
+      return `Our smallest seasonal loan starts at **KES 5,000** for **Voryn Agri-Boost** or **Voryn Mama Biashara**.\n\nFor new business clients, our direct entry product is **Voryn Biashara** (KES 10,000 – 20,000). Repaying on time builds your trust score and unlocks all other products!\n\nWould you like to start an application for KES 10,000 through our Contact page?`;
     }
-    return `For amounts up to **KES 150,000**, our **Voryn Asset Loan** finances productive equipment, commercial machinery, tools, and delivery motorcycles, and **Voryn Biashara** scales up to **KES 20,000** for repeat borrowers.\n\nCall our credit team directly on **${site.phone}** or message us on WhatsApp to discuss your facility!`;
+    return `For amounts up to **KES 150,000**, our **Voryn Asset Loan** finances productive equipment, commercial machinery, tools, and delivery motorcycles, and **Voryn Biashara** scales up to **KES 20,000** for repeat borrowers.\n\nSubmit a request through our Contact page to discuss your facility!`;
   }
 
   let text = `For **${formatKES(amount)}**, here are the matching facilities:\n\n`;
@@ -41,7 +41,7 @@ function predictLoanForAmount(amount: number): string {
     text += `• **${p.name}** (${p.short})${starterTag}\n  - Limit: ${formatKES(p.min)} – ${formatKES(p.max)}\n  - Tenure: ${p.tenure}\n  - Best for: ${p.bestFor[0]}\n\n`;
   });
 
-  text += `💡 **New Client Notice:** All first-time clients start with **Voryn Biashara**. As you repay on time, you graduate to unlock Chama, Agri, Growth, and Asset loans!\n\nCall or WhatsApp us on **${site.phone}** to get started.`;
+  text += `💡 **New Client Notice:** All first-time clients start with **Voryn Biashara**. As you repay on time, you graduate to unlock Chama, Agri, Growth, and Asset loans!\n\nVisit our Contact page to get started.`;
   return text;
 }
 
@@ -75,7 +75,7 @@ export function generateLocalBotReply(messages: { role: string; content: string 
       `   • 🌱 **Voryn Agri-Boost** (KES 5k–20k for farm cycles)\n` +
       `   • 🚀 **Voryn Growth** (KES 21k–100k for bulk orders)\n` +
       `   • 🛠️ **Voryn Asset Loan** (KES 10k–150k for productive equipment, machinery & motorcycles)\n\n` +
-      `Ready to take your first step? Call or WhatsApp us on **${site.phone}**!`;
+      `Ready to take your first step? Submit an application through our **Contact Page**!`;
   }
 
   // 3. Location / Office / Where are you
@@ -90,7 +90,7 @@ export function generateLocalBotReply(messages: { role: string; content: string 
     query.includes("directions") ||
     query.includes("visit")
   ) {
-    return `📍 **Our Location:**\n**${site.name}** is headquartered at:\n🏢 **${site.address}**\n\n⏰ **Hours:** ${site.hours}\n\n📞 **Phone / WhatsApp:** **${site.phone}**\n✉️ **Email:** ${site.email}\n\nOur relationship officers also visit businesses and trade centers directly. Would you like an officer to reach out to you?`;
+    return `📍 **Our Location:**\n**${site.name}** is headquartered at:\n🏢 **${site.address}**\n\n⏰ **Hours:** ${site.hours}\n\n✉️ **Email:** ${site.email}\n\nOur relationship officers also visit businesses and trade centers directly. Would you like an officer to reach out to you?`;
   }
 
   // 4. Asset Loan / Motorcycle / Boda Boda / Machinery
@@ -113,7 +113,7 @@ export function generateLocalBotReply(messages: { role: string; content: string 
       `• **Target Assets:** Productive business assets tailored to your needs — commercial refrigeration, posho mill motors, tailoring machinery, salon equipment, workshop tools, and delivery motorcycles (boda boda / courier).\n` +
       `• **Security:** The asset itself serves as productive security — **no land title deeds needed**!\n` +
       `• **Graduation Status:** Unlocked for business owners who have built trust through Voryn Biashara or have verified daily income.\n\n` +
-      `Would you like to speak to an asset portfolio officer on **${site.phone}**?`;
+      `Would you like to speak to an asset portfolio officer through our Contact page?`;
   }
 
   // 5. Chama / Group loan
@@ -131,7 +131,7 @@ export function generateLocalBotReply(messages: { role: string; content: string 
       `• **Disbursement:** Direct to Chama M-Pesa treasury\n` +
       `• **Best for:** Registered chamas, table-banking circles, and joint trade cooperatives.\n` +
       `• **Advantage:** Group mutual social guarantee — no individual land collateral required.\n\n` +
-      `Would you like an officer to visit your next chama meeting? Call us on **${site.phone}**!`;
+      `Would you like an officer to visit your next chama meeting? Submit a request through our Contact page!`;
   }
 
   // 6. What loans do you offer / All products
@@ -170,7 +170,7 @@ export function generateLocalBotReply(messages: { role: string; content: string 
       `• **Disbursement:** Priority M-Pesa processing\n` +
       `• **Best for:** Market stall vendors, mama mbogas, salons, and food producers.\n` +
       `• **Highlights:** Priority application review, supportive relationship officers, and free business-skills coaching.\n\n` +
-      `Ready to apply? Call or WhatsApp us on **${site.phone}**!`;
+      `Ready to apply? Submit a request through our **Contact Page**!`;
   }
 
   if (query.includes("biashara") || query.includes("working capital")) {
@@ -180,7 +180,7 @@ export function generateLocalBotReply(messages: { role: string; content: string 
       `• **Tenure:** ${p.tenure}\n` +
       `• **Eligibility:** Open to **all new business owners** with active daily trade!\n` +
       `• **Features:** 100% unsecured, instant M-Pesa disbursement, and automatic graduation to larger asset loans upon on-time repayment.\n\n` +
-      `Call or WhatsApp **${site.phone}** to start your application!`;
+      `Visit our **Contact Page** to start your application!`;
   }
 
   if (query.includes("growth") || query.includes("bulk") || query.includes("scale")) {
@@ -190,7 +190,7 @@ export function generateLocalBotReply(messages: { role: string; content: string 
       `• **Tenure:** ${p.tenure} (30–90 days)\n` +
       `• **Best for:** Growing shops restocking larger bulk orders and expanding suppliers.\n` +
       `• **Graduation Tier:** Earned through consistent on-time repayments on Voryn Biashara.\n\n` +
-      `Call **${site.phone}** to speak with a growth portfolio manager.`;
+      `Visit our **Contact Page** to speak with a growth portfolio manager.`;
   }
 
   if (query.includes("agri") || query.includes("farm") || query.includes("farmer") || query.includes("kilimo") || query.includes("harvest") || query.includes("livestock")) {
@@ -200,7 +200,7 @@ export function generateLocalBotReply(messages: { role: string; content: string 
       `• **Tenure:** ${p.tenure} (30–90 days)\n` +
       `• **Advantage:** Structured around crop and livestock seasons so you pay after your harvest or milk yields come in!\n` +
       `• **Best for:** Seeds, fertilizer, animal feed, and market transport.\n\n` +
-      `Connect with an agricultural loan officer on **${site.phone}**.`;
+      `Connect with an agricultural loan officer through our **Contact Page**.`;
   }
 
   // 8. How to apply / Requirements / Eligibility
@@ -223,7 +223,7 @@ export function generateLocalBotReply(messages: { role: string; content: string 
       `4. **No land title deeds or car logbooks** needed for our micro facilities!\n\n` +
       `**How New Clients Apply:**\n` +
       `• New clients apply for **Voryn Biashara** (our foundational loan).\n` +
-      `• Apply online via our **Contact Page**, call **${site.phone}**, or chat with an officer on WhatsApp.\n` +
+      `• Apply online via our **Contact Page** or connect with a local relationship officer.\n` +
       `• Once approved, money is sent straight to your **M-Pesa**!\n\n` +
       `Would you like us to call you back today?`;
   }
@@ -243,7 +243,7 @@ export function generateLocalBotReply(messages: { role: string; content: string 
       `• Indicative monthly service fees range between **3.5% and 6%** depending on loan product, size, and tenure.\n` +
       `• Productive asset loans have lower monthly rates up to 12 months.\n` +
       `• Practical business coaching is always included free of charge.\n\n` +
-      `Try our interactive **Loan Calculator** on this page or call **${site.phone}** for an exact quote!`;
+      `Try our interactive **Loan Calculator** on this page or submit a request through the Contact page for an exact quote!`;
   }
 
   // 10. Swahili / Sheng greetings
@@ -269,6 +269,6 @@ export function generateLocalBotReply(messages: { role: string; content: string 
     `• 💼 **New Clients**: Start with **Voryn Biashara** to establish your trust record.\n` +
     `• 🛠️ **Asset & Equipment Loans**: Learn about financing productive tools, machinery, commercial equipment, or a boda boda (up to KES 150K).\n` +
     `• 👥 **Chama Groups**: Explore table-banking loans for groups (up to KES 30K).\n` +
-    `• 📞 **Speak with Us**: Call or WhatsApp our desk on **${site.phone}**.\n\n` +
+    `• 📞 **Speak with Us**: Submit a request through our **Contact Page**.\n\n` +
     `What specific question can I answer for you?`;
 }

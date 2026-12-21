@@ -145,12 +145,6 @@ export default async function ProductDetail({
                   </>
                 )}
 
-                <a
-                  href={`tel:${site.phoneHref}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-semibold text-white transition-colors hover:bg-white/10"
-                >
-                  <Phone className="h-4 w-4" /> Talk to an officer
-                </a>
               </div>
             </div>
 

@@ -119,7 +119,7 @@ export default function Navbar() {
       />
 
       {soonestDeadline && (
-        <NavHiringStrip closesAt={deadlineEnd(soonestDeadline)} roleCount={roles.length} />
+        <NavHiringStrip closesAt={deadlineEnd(soonestDeadline)} />
       )}
 
       {/* Fluid-width bar: grows with the screen up to 1600px */}

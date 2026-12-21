@@ -126,7 +126,7 @@ const faqCategories = [
       },
       {
         q: "How do I contact Voryn Capital?",
-        a: "You can call or WhatsApp us at +254 722 473 078, email info@voryncapital.com, or visit our Contact page to fill out an application form.",
+        a: "Email info@voryncapital.com or visit our Contact page to fill out an application form.",
       },
       {
         q: "Is my personal information safe with Voryn Capital?",
@@ -224,18 +224,12 @@ export default function FaqsClient() {
               Our relationship officers are happy to walk you through anything — over the phone,
               on WhatsApp, or in person.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <div className="mt-6 flex flex-wrap justify-center">
               <a
-                href="tel:+254722473078"
+                href="/contact"
                 className="rounded-full bg-gold-500 px-7 py-3.5 font-semibold text-navy-900 shadow-lg transition-transform hover:scale-[1.02]"
               >
-                Call +254 722 473 078
-              </a>
-              <a
-                href="https://wa.me/254722473078"
-                className="rounded-full border border-white/25 px-7 py-3.5 font-semibold text-white transition-all hover:bg-white/10"
-              >
-                Chat on WhatsApp
+                Visit the Contact page
               </a>
             </div>
           </div>

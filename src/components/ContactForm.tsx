@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Send, CheckCircle2, MessageCircle, Loader2, AlertCircle } from "lucide-react";
+import { Send, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { products } from "@/lib/products";
-import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "fallback" | "error";
 
@@ -20,22 +19,6 @@ function readForm(form: HTMLFormElement) {
     product: get("product"),
     message: get("message"),
   };
-}
-
-function whatsappUrl(v: ReturnType<typeof readForm>) {
-  const lines = [
-    "Hello Voryn Capital, I'd like to apply for a loan.",
-    "",
-    `Name: ${v.firstName} ${v.lastName}`.trim(),
-    `Phone: ${v.phone}`,
-    v.email && `Email: ${v.email}`,
-    v.business && `Business: ${v.business}`,
-    v.location && `Location: ${v.location}`,
-    v.product && `Preferred product: ${v.product}`,
-    v.message && `Notes: ${v.message}`,
-  ].filter(Boolean);
-  const num = site.phoneHref.replace(/[^0-9]/g, "");
-  return `https://wa.me/${num}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 export default function ContactForm() {
@@ -71,17 +54,6 @@ export default function ContactForm() {
     }
   }
 
-  function sendWhatsApp() {
-    if (!formRef.current) return;
-    const v = readForm(formRef.current);
-    if (!v.firstName || !v.phone) {
-      setStatus("error");
-      setError("Please add at least your name and phone before sending.");
-      return;
-    }
-    window.open(whatsappUrl(v), "_blank", "noopener,noreferrer");
-  }
-
   if (status === "sent" || status === "fallback") {
     return (
       <div className="flex flex-col items-center justify-center rounded-3xl border border-silver-200 bg-white p-10 text-center">
@@ -92,14 +64,8 @@ export default function ContactForm() {
         <p className="mt-2 max-w-sm text-silver-600">
           {status === "sent"
             ? "Thank you - your details have been sent to our team. A Voryn relationship officer will call you back shortly."
-            : "Thank you! To reach us fastest, tap below to send your details straight to our team on WhatsApp - or we'll call you back."}
+            : "Thank you! Your details have been recorded for follow-up."}
         </p>
-        <button
-          onClick={sendWhatsApp}
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-emerald-700"
-        >
-          <MessageCircle className="h-4.5 w-4.5" /> Send on WhatsApp
-        </button>
         <button
           onClick={() => setStatus("idle")}
           className="mt-3 text-sm font-semibold text-silver-500 hover:text-navy-700"

@@ -613,12 +613,6 @@ export default function Home() {
                   >
                     Apply for Starter Loan
                   </Link>
-                  <a
-                    href={`tel:${site.phoneHref}`}
-                    className="rounded-full border border-white/25 px-8 py-3.5 font-semibold text-white transition-all hover:bg-white/10 hover:border-white/40"
-                  >
-                    Call {site.phone}
-                  </a>
                 </div>
               </div>
             </div>

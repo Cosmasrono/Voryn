@@ -9,7 +9,6 @@ import {
   User,
   Loader2,
   ChevronDown,
-  Phone,
   Minimize2,
 } from "lucide-react";
 
@@ -88,7 +87,7 @@ export default function ChatBot() {
           {
             role: "assistant",
             content:
-              "Sorry, I'm having trouble connecting. Please call us on **+254 722 473 078** or try again.",
+              "Sorry, I'm having trouble connecting. Please try again or submit a request through our Contact page.",
           },
         ]);
       } finally {
@@ -192,13 +191,6 @@ export default function ChatBot() {
             </div>
           </div>
           <div className="flex items-center gap-1">
-            <a
-              href="tel:+254722473078"
-              title="Call us"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-silver-400 transition-colors hover:bg-white/10 hover:text-gold-400"
-            >
-              <Phone className="h-4 w-4" />
-            </a>
             <button
               onClick={() => setMinimised((v) => !v)}
               title={minimised ? "Expand" : "Minimise"}

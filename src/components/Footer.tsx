@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Mail, Phone } from "lucide-react";
+import { MapPin, Mail } from "lucide-react";
 import Logo from "./Logo";
 import { site, emails } from "@/lib/site";
 import { products } from "@/lib/products";
@@ -141,12 +141,6 @@ export default function Footer() {
             <li className="flex gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />
               <span className="text-silver-400">{site.address}</span>
-            </li>
-            <li className="flex gap-2.5">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />
-              <a href={`tel:${site.phoneHref}`} className="text-silver-400 hover:text-gold-400">
-                {site.phone}
-              </a>
             </li>
             <li className="flex gap-2.5">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />

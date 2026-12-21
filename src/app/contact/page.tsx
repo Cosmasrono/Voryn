@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MapPin, Phone, Mail, Clock, MessageCircle, Inbox } from "lucide-react";
+import { MapPin, Mail, Clock, Inbox } from "lucide-react";
 import { site, emails } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const details = [
     { icon: MapPin, t: "Visit us", v: site.address },
-    { icon: Phone, t: "Call us", v: site.phone, href: `tel:${site.phoneHref}` },
     { icon: Mail, t: "General enquiries", v: emails.info, href: `mailto:${emails.info}` },
     { icon: Clock, t: "Opening hours", v: site.hours },
   ];
@@ -42,7 +41,7 @@ export default function ContactPage() {
             <div>
               <h2 className="font-display text-2xl font-bold text-navy-800">Get in touch</h2>
               <p className="mt-2 text-silver-600">
-                Prefer to talk? Call or message us directly - we&apos;re happy to help you choose.
+                Send us a message - we&apos;re happy to help you choose.
               </p>
 
               <div className="mt-8 space-y-4">
@@ -65,12 +64,6 @@ export default function ContactPage() {
                 ))}
               </div>
 
-              <a
-                href={`https://wa.me/${site.phoneHref.replace("+", "")}`}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-emerald-700"
-              >
-                <MessageCircle className="h-4.5 w-4.5" /> Chat on WhatsApp
-              </a>
 
               {/* Department emails */}
               <div className="mt-10">
