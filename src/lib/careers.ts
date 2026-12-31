@@ -90,7 +90,7 @@ export const roles: Role[] = [
     ],
     whyJoin:
       "You'll shape how your branch serves local businesses and coach officers through difficult credit decisions. Internal training and mentoring will help you develop your own leadership skills.",
-    deadline: "2026-12-30",
+    deadline: "2027-01-01",
     pdf: "/careers/branch-manager.pdf",
   },
   {
@@ -147,7 +147,7 @@ export const roles: Role[] = [
     ],
     whyJoin:
       "You'll learn how different businesses earn and spend money. Field visits, training and mentoring will help you sharpen your credit judgement and give clients practical advice.",
-    deadline: "2026-12-30",
+    deadline: "2027-01-01",
     pdf: "/careers/relationship-officer.pdf",
   },
   {
@@ -233,7 +233,7 @@ export const roles: Role[] = [
     ],
     whyJoin:
       "Work across branches and learn from credit, finance and collections teams. Training and mentoring will help you develop your skills in financial controls and client service.",
-    deadline: "2026-12-30",
+    deadline: "2027-01-01",
     pdf: "/careers/administration-officer.pdf",
   },
 ];
@@ -257,7 +257,7 @@ export const applyHref = (role: Role) =>
 /** The moment applications close: the end of the deadline day, Nairobi time. */
 export const deadlineEnd = (iso: string) => `${iso}T23:59:59+03:00`;
 
-/** "30 December 2026" */
+/** "1 January 2027" */
 export const formatDeadline = (iso: string) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString("en-GB", {
     day: "numeric",
